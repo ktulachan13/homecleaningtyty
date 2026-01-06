@@ -1,0 +1,88 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { CheckCircle, Sparkles, Phone } from "lucide-react";
+
+export default function HomeCleaningWebsite() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Hero */}
+      <section className="bg-gradient-to-br from-blue-600 to-cyan-500 text-white">
+        <div className="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              Spotless Homes, Stress‑Free Living
+            </h1>
+            <p className="text-lg mb-8">
+              Professional, reliable home cleaning services tailored to your schedule.
+            </p>
+            <div className="flex gap-4">
+              <Button size="lg" className="rounded-2xl">Get a Free Quote</Button>
+              <Button size="lg" variant="outline" className="rounded-2xl bg-white text-blue-600">
+                Call Now
+              </Button>
+            </div>
+          </motion.div>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952"
+              alt="Clean home"
+              className="rounded-2xl shadow-xl"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <h2 className="text-3xl font-bold text-center mb-12">Our Services</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {["Standard Cleaning", "Deep Cleaning", "Move‑In / Move‑Out"].map((service) => (
+            <Card key={service} className="rounded-2xl shadow-md">
+              <CardContent className="p-6">
+                <Sparkles className="w-8 h-8 text-blue-600 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">{service}</h3>
+                <p className="text-gray-600">
+                  Detailed, eco‑friendly cleaning to keep your home fresh and healthy.
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Why Us */}
+      <section className="bg-white py-20">
+        <div className="max-w-5xl mx-auto px-6">
+          <h2 className="text-3xl font-bold text-center mb-12">Why Choose Us</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {["Trusted & Insured", "Flexible Scheduling", "Satisfaction Guaranteed", "Affordable Pricing"].map((item) => (
+              <div key={item} className="flex items-start gap-4">
+                <CheckCircle className="text-green-600 mt-1" />
+                <p className="text-lg">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-blue-600 text-white py-20">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-3xl font-bold mb-6">Ready for a Cleaner Home?</h2>
+          <p className="mb-8">Book your cleaning today and enjoy peace of mind.</p>
+          <Button size="lg" className="rounded-2xl flex gap-2 mx-auto">
+            <Phone /> Contact Us
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-300 py-8">
+        <div className="max-w-6xl mx-auto px-6 text-center text-sm">
+          © {new Date().getFullYear()} SparkClean Home Services. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
